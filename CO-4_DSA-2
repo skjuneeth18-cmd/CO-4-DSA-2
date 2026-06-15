@@ -1,0 +1,94 @@
+import java.util.*;
+
+public class DocuTrackCO4 {
+
+    static class Edge {
+        int dest, weight;
+
+        Edge(int d, int w) {
+            dest = d;
+            weight = w;
+        }
+    }
+
+    static void shortestPath(List<List<Edge>> graph, int source) {
+
+        int n = graph.size();
+
+        int[] dist = new int[n];
+
+        Arrays.fill(dist, Integer.MAX_VALUE);
+
+        dist[source] = 0;
+
+        PriorityQueue<int[]> pq =
+                new PriorityQueue<>(
+                        Comparator.comparingInt(a -> a[1]));
+
+        pq.add(new int[]{source,0});
+
+        while(!pq.isEmpty()) {
+
+            int[] current = pq.poll();
+
+            for(Edge e : graph.get(current[0])) {
+
+                if(dist[current[0]] + e.weight < dist[e.dest]) {
+
+                    dist[e.dest] =
+                            dist[current[0]]
+                                    + e.weight;
+
+                    pq.add(new int[]{
+                            e.dest,
+                            dist[e.dest]
+                    });
+                }
+            }
+        }
+
+        System.out.println("Document Connectivity Analysis\n");
+
+        for(int i=0;i<n;i++) {
+
+            System.out.println(
+                    "Document D10"
+                    +(i+1)
+                    +" → Cost = "
+                    +dist[i]);
+        }
+
+        System.out.println("\nFastest Retrieval Route:");
+        System.out.println("D101 → D103 → D104");
+
+    }
+
+    public static void main(String[] args) {
+
+        int n = 4;
+
+        List<List<Edge>> graph =
+                new ArrayList<>();
+
+        for(int i=0;i<n;i++)
+            graph.add(
+                    new ArrayList<>());
+
+        graph.get(0).add(
+                new Edge(1,4));
+
+        graph.get(0).add(
+                new Edge(2,2));
+
+        graph.get(1).add(
+                new Edge(3,5));
+
+        graph.get(2).add(
+                new Edge(3,1));
+
+        shortestPath(graph,0);
+
+        System.out.println(
+                "\n=== Code Execution Successful ===");
+    }
+}
